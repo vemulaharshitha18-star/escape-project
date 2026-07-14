@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escape Room Game</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+    background:#1e1e2f;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:500px;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+h1{
+    color:#2c3e50;
+}
+
+input{
+    width:80%;
+    padding:10px;
+    margin-top:15px;
+    font-size:16px;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    font-size:16px;
+    background:#3498db;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2980b9;
+}
+
+#message{
+    margin-top:20px;
+    font-weight:bold;
+}
+
+#lives{
+    color:red;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔐 Escape Room Game</h1>
+
+<h3>Lives: <span id="lives">3</span></h3>
+
+<h2 id="roomTitle">Room 1</h2>
+
+<p id="question"></p>
+
+<input type="text" id="answer" placeholder="Enter your answer">
+
+<br>
+
+<button onclick="checkAnswer()">Submit</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+let lives = 3;
+let room = 0;
+
+const puzzles = [
+
+{
+question:"Which keyword is used to create an object in Java?",
+answer:"new"
+},
+
+{
+question:"Which loop executes at least once?",
+answer:"do-while"
+},
+
+{
+question:"What is the parent class of all Java classes?",
+answer:"object"
+},
+
+{
+question:"Which exception occurs when dividing by zero?",
+answer:"arithmeticexception"
+}
+
+];
+
+function loadRoom(){
+
+if(room >= puzzles.length){
+
+document.getElementById("roomTitle").innerHTML="🎉 Congratulations!";
+document.getElementById("question").innerHTML="You escaped from all four rooms!";
+document.getElementById("answer").style.display="none";
+document.querySelector("button").style.display="none";
+document.getElementById("message").innerHTML="🏆 You Win!";
+return;
+
+}
+
+document.getElementById("roomTitle").innerHTML="Room "+(room+1);
+
+document.getElementById("question").innerHTML=puzzles[room].question;
+
+document.getElementById("answer").value="";
+
+document.getElementById("message").innerHTML="";
+}
+
+function checkAnswer(){
+
+let userAnswer=document.getElementById("answer").value.trim().toLowerCase();
+
+if(userAnswer===puzzles[room].answer){
+
+document.getElementById("message").innerHTML="✅ Correct! Door Unlocked.";
+
+room++;
+
+setTimeout(loadRoom,1000);
+
+}
+else{
+
+lives--;
+
+document.getElementById("lives").innerHTML=lives;
+
+if(lives==0){
+
+document.getElementById("roomTitle").innerHTML="💀 Game Over";
+
+document.getElementById("question").innerHTML="You lost all your lives.";
+
+document.getElementById("answer").style.display="none";
+
+document.querySelector("button").style.display="none";
+
+document.getElementById("message").innerHTML="❌ Better luck next time!";
+
+}
+else{
+
+document.getElementById("message").innerHTML="❌ Wrong Answer! Try Again.";
+
+}
+
+}
+
+}
+
+loadRoom();
+
+</script>
+
+</body>
+</html>
